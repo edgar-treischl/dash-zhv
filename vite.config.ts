@@ -12,7 +12,7 @@ export default defineConfig({
       name: 'dash-zhv',
       filename: 'remoteEntry.js',
       exposes: {
-        './ScpApp': './src/App.tsx',
+        './ZhvApp': './src/App.tsx',
       },
 
       shared: ['react', 'react-dom']
