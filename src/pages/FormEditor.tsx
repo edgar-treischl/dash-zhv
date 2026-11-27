@@ -6,6 +6,7 @@ import { FormGoals } from '../components/FormGoals';
 import { FormMeasure } from '../components/FormMeasure';
 import { GoalsSummary } from '../components/FormGoalsSummary';
 import { ContractModal } from '../components/ContractModal';
+import { SignatureBlock } from '../components/SignatureBlock';
 import { formStyles } from '../components/formStyles';
 import { NewIcon, LoadTemplateIcon, CopyIcon } from '../assets/icons';
 import { FORM_GOAL_OPTIONS } from '../utils/formConstants';
@@ -421,6 +422,7 @@ export function FormEditor({ onNavigate, submissionId, parentView, showLoadDraft
   const [dataAccuracyConfirmed, setDataAccuracyConfirmed] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [feedbackText, setFeedbackText] = useState('');
+  const [signatureName, setSignatureName] = useState('');
   const hydratedIdRef = useRef<string | null>(null);
 
   // Hydrate the form from a loaded submission and skip the start screen
@@ -1127,23 +1129,24 @@ export function FormEditor({ onNavigate, submissionId, parentView, showLoadDraft
           return (
             <div>
               <h2 style={formStyles.contractTitle}>
-                Die neue Zielvereinbarung nun einreichen:
+                Die neue Zielvereinbarung nun verbindlich einreichen:
               </h2>
+
               <div style={formStyles.contractPreview}>
                 <p style={{ marginTop: 0, marginBottom: '1.5rem' }}>
-                  Zwischen <span style={formStyles.contractValue}>{contractSchoolLead}</span> als Schulleitung der{' '}
+                  Zwischen <span style={formStyles.contractValue}>{signatureName || contractSchoolLead}</span> als Schulleitung der{' '}
                   <span style={formStyles.contractValue}>{contractSchoolName}</span>.
                 </p>
                 <p style={{ marginTop: 0, marginBottom: '1.5rem' }}>
                   Und dem <span style={formStyles.contractValue}>{contractSamt}</span>, vertreten durch{' '}
                   <span style={formStyles.contractValue}>{contractProgramRep}</span>
                 </p>
-                <p style={{ marginTop: 0, marginBottom: '0rem' }}>
-                  Die Zielvereinbarung wird verbindlich geschlossen.
-                </p>
               </div>
+
+              <SignatureBlock name={signatureName} onChange={setSignatureName} />
+
               <div style={{ fontSize: '0.9rem', color: colors.textMuted, marginBottom: '2rem', fontStyle: 'italic' }}>
-                Zeitstempel: {currentTime}
+                Zeitstempel der Einreichung: {currentTime}
               </div>
 
               <div style={{ 
@@ -1293,14 +1296,14 @@ export function FormEditor({ onNavigate, submissionId, parentView, showLoadDraft
                 <button 
                   type="button" 
                   onClick={currentStep === 5 ? (role === 'schulamt' ? () => handleSendFeedback(feedbackText) : handleSubmitForm) : handleNextStep}
-                  disabled={currentStep === 5 && (role === 'schulamt' ? !feedbackText.trim() : !contractConfirmed)}
+                  disabled={currentStep === 5 && (role === 'schulamt' ? !feedbackText.trim() : (!contractConfirmed || !signatureName.trim()))}
                   style={{
                     ...styles.button_secondary,
                     ...(currentStep === 5 ? {
                       ...styles.button_primary,
-                      opacity: (role === 'schulamt' ? !feedbackText.trim() : !contractConfirmed) ? 0.6 : 1
+                      opacity: (role === 'schulamt' ? !feedbackText.trim() : (!contractConfirmed || !signatureName.trim())) ? 0.6 : 1
                     } : {}),
-                    ...((currentStep === 5 && (role === 'schulamt' ? !feedbackText.trim() : !contractConfirmed)) ? {
+                    ...((currentStep === 5 && (role === 'schulamt' ? !feedbackText.trim() : (!contractConfirmed || !signatureName.trim()))) ? {
                       background: colors.disabled,
                       color: colors.textMuted,
                       cursor: 'not-allowed',

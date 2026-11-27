@@ -1,4 +1,5 @@
 interface BreadcrumbItem {
+  id?: string;
   label: string;
   onClick?: () => void;
 }
@@ -29,7 +30,7 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
         gap: '0.5rem'
       }}>
         {items.map((item, index) => (
-          <li key={index} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <li key={item.id || `breadcrumb-${index}`} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             {index > 0 && (
               <span style={{ color: '#ddd' }}>/</span>
             )}

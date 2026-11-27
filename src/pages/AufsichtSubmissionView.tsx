@@ -226,8 +226,8 @@ export function AufsichtSubmissionView({ schulnummer, onNavigate }: AufsichtSubm
           <h2 style={{ marginBottom: '1.5rem' }}>Datenquellen</h2>
           {dataSources.length > 0 ? (
             <ul style={{ padding: '0.75rem', background: '#f8f9fa', borderRadius: '4px', margin: 0 }}>
-              {dataSources.map((source, index) => (
-                <li key={index}>{source}</li>
+              {dataSources.map((source) => (
+                <li key={source}>{source}</li>
               ))}
             </ul>
           ) : (

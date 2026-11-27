@@ -137,9 +137,9 @@ export function FormEvaluation({
               paddingLeft: '1.25rem',
               listStyle: 'disc',
             }}>
-              {uploadedFiles.map((file, index) => (
+              {uploadedFiles.map((file) => (
                 <li
-                  key={`${file.name}-${index}`}
+                  key={`${file.name}-${file.size}`}
                   style={{
                     display: 'flex',
                     justifyContent: 'space-between',
@@ -152,7 +152,7 @@ export function FormEvaluation({
                   <span>{file.name} ({(file.size / 1024).toFixed(2)} KB)</span>
                   <button
                     type="button"
-                    onClick={() => onFileRemove(index)}
+                    onClick={() => onFileRemove(uploadedFiles.indexOf(file))}
                     disabled={disabled}
                     style={{
                       background: 'none',

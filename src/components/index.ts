@@ -8,5 +8,6 @@ export { FormGoals } from './FormGoals';
 export { GoalsSummary } from './FormGoalsSummary';
 export { ContractModal } from './ContractModal';
 export { FeedbackModal } from './FeedbackModal';
+export { SignatureBlock } from './SignatureBlock';
 export { colors, formStyles } from './formStyles';
 export { ReviewField, ReviewChecklist, ReviewSection } from './ReviewField';

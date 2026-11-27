@@ -16,8 +16,8 @@ export function ReviewField({ label, value, children }: ReviewFieldProps) {
   } else if (Array.isArray(value)) {
     displayValue = value.length > 0 ? (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-        {value.map((item, i) => (
-          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        {value.map((item) => (
+          <div key={`item-${item}`} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <span style={{ color: '#64D4C6', fontWeight: 'bold' }}>✓</span>
             {item}
           </div>

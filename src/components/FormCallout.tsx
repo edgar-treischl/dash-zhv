@@ -10,9 +10,9 @@ export function FormCallout({
   message = 'Wichtige Information',
 }: FormCalloutProps) {
   const exampleData = [
-    { question: 'Was zeigen die Daten?', indicator: 'Freitext' },
-    { question: 'Zielerreichung', indicator: 'Single Choice' },
-    { question: 'Begründung', indicator: 'u.a. Passgenauigkeit, Zeit, Personal' },
+    { id: 'q1', question: 'Was zeigen die Daten?', indicator: 'Freitext' },
+    { id: 'q2', question: 'Zielerreichung', indicator: 'Single Choice' },
+    { id: 'q3', question: 'Begründung', indicator: 'u.a. Passgenauigkeit, Zeit, Personal' },
 
   ];
 
@@ -96,7 +96,7 @@ export function FormCallout({
               <tbody>
                 {exampleData.map((row, index) => (
                   <tr
-                    key={index}
+                    key={row.id}
                     style={{
                       borderBottom: index < exampleData.length - 1 ? `1px solid ${colors.border}` : 'none',
                       backgroundColor: index % 2 === 0 ? '#ffffff' : '#fafafa',

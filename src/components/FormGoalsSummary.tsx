@@ -54,7 +54,7 @@ export function GoalsSummary({ goals, onEditGoal, onAddGoal, onDeleteGoal, mode 
         </p>
 
         {goals.map((goal, index) => (
-          <div key={index} style={formStyles.moduleCard}>
+          <div key={goal.selectedGoal || `goal-${index}`} style={formStyles.moduleCard}>
             <div style={formStyles.module_header}>
               <div>
                 <h3 style={formStyles.module_title}>Ziel {index + 1}</h3>

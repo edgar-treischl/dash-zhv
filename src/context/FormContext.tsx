@@ -15,7 +15,6 @@ export function FormContextProvider({
   useEffect(() => {
     try {
       const newRole = roleFromShell(shellContext);
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- Sync the role supplied by the shell.
       setRole(newRole);
     } catch (error) {
       setInitError(error instanceof Error ? error : new Error('Unknown initialization error'));
