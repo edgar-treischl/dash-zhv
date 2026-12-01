@@ -1,4 +1,4 @@
-import { useCallback, useState, useEffect, type ReactNode } from 'react';
+import { useCallback, useState, useLayoutEffect, type ReactNode } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import { getCommentsForSubmission, getSubmission, saveComment, saveSubmission } from '../utils/database';
 import { FormContext, roleFromShell, type FieldMode, type Role, type SubmissionStatus } from './formContextValue';
@@ -13,9 +13,10 @@ export function FormContextProvider({
 }) {
   const [initError, setInitError] = useState<Error | null>(null);
   const [role, setRole] = useState<Role>('schule');
-  useEffect(() => {
+  useLayoutEffect(() => {
     try {
       const newRole = roleFromShell(shellContext);
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setRole(newRole);
     } catch (error) {
       setInitError(error instanceof Error ? error : new Error('Unknown initialization error'));
