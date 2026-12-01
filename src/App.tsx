@@ -6,6 +6,7 @@ import { useFormContext } from './context/formContextValue';
 import { ROUTES, generateHash, parseHashRoute, type RouteValue } from './constants/routes';
 import { initializeApp } from './utils/appInitialization';
 import type { ShellAppProps } from './types';
+import { USE_SHELL_CONTEXT } from './types/shell';
 import './components/formInputStyles.css';
 import './App.css';
 
@@ -77,9 +78,12 @@ function App({ shellContext }: ShellAppProps) {
     void initializeApp();
   }, []);
 
+  // Conditionally disable shell context for development
+  const activeShellContext = USE_SHELL_CONTEXT ? shellContext : undefined;
+
   return (
-    <FormContextProvider shellContext={shellContext}>
-      <AppContent shellContext={shellContext} />
+    <FormContextProvider shellContext={activeShellContext}>
+      <AppContent shellContext={activeShellContext} />
     </FormContextProvider>
   );
 }
