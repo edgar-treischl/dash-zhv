@@ -1,4 +1,5 @@
 import { useState, useLayoutEffect, useEffect, useRef } from 'react';
+import { v4 as uuidv4 } from 'uuid';
 import { useFormContext } from '../context/formContextValue';
 import { Breadcrumb } from '../components';
 import { FormIststand } from '../components/FormIststand';
@@ -314,7 +315,7 @@ interface GoalEntry {
 
 function createEmptyQuestionModule(): QuestionModule {
   return {
-    id: crypto.randomUUID(),
+    id: uuidv4(),
     smartGoal: '',
     targetGroup: [],
     targetGroupOther: '',
@@ -330,7 +331,7 @@ function createEmptyQuestionModule(): QuestionModule {
 
 function createEmptyMeasureModule(): MeasureModule {
   return {
-    id: crypto.randomUUID(),
+    id: uuidv4(),
     description: '',
     type: '',
     responsible: '',

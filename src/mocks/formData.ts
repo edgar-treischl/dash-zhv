@@ -1,3 +1,4 @@
+import { v4 as uuidv4 } from 'uuid';
 import type { Submission } from '../types';
 
 /**
@@ -19,7 +20,7 @@ export const mockDraft: Submission | null = {
     selectedGoal: 'Gesteigerte Umsetzung der Chancengerechtigkeit insbesondere im Bereich der Zusammenarbeit mit Eltern und Erziehungsberechtigten.',
     questionModules: [
       {
-        id: crypto.randomUUID(),
+        id: uuidv4(),
         smartGoal: 'Erhöhung der Elternbeteiligung um 40%.',
         targetGroup: ['Eltern', 'Erziehungsberechtigte'],
         targetGroupOther: '',
@@ -34,7 +35,7 @@ export const mockDraft: Submission | null = {
     ],
     measureModules: [
       {
-        id: crypto.randomUUID(),
+        id: uuidv4(),
         description: 'Durchführung von monatlichen Eltern-Sprechstunden.',
         type: 'Schulentwicklung',
         responsible: 'Schulleiter',
@@ -71,7 +72,7 @@ export const mockSubmitted: Submission | null = {
     selectedGoal: 'Gesteigerte Umsetzung der Chancengerechtigkeit insbesondere im Bereich der Zusammenarbeit mit Eltern und Erziehungsberechtigten.',
     questionModules: [
       {
-        id: crypto.randomUUID(),
+        id: uuidv4(),
         smartGoal: 'Erhöhung der Elternbeteiligung um 40% bis Q3 2026.',
         targetGroup: ['Eltern', 'Erziehungsberechtigte'],
         targetGroupOther: '',
@@ -86,7 +87,7 @@ export const mockSubmitted: Submission | null = {
     ],
     measureModules: [
       {
-        id: crypto.randomUUID(),
+        id: uuidv4(),
         description: 'Monatliche Eltern-Sprechstunden mit interkultureller Moderation.',
         type: 'Schulentwicklung',
         responsible: 'Schulleiter',

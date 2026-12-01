@@ -1,4 +1,5 @@
 import { useCallback, useState, useEffect, type ReactNode } from 'react';
+import { v4 as uuidv4 } from 'uuid';
 import { getCommentsForSubmission, getSubmission, saveComment, saveSubmission } from '../utils/database';
 import { FormContext, roleFromShell, type FieldMode, type Role, type SubmissionStatus } from './formContextValue';
 import type { Comment, Submission, ShellContext } from '../types';
@@ -92,7 +93,7 @@ export function FormContextProvider({
     }
 
     const comment: Comment = {
-      id: existing?.id ?? crypto.randomUUID(),
+      id: existing?.id ?? uuidv4(),
       submissionId: submission.schulnummer,
       fieldPath,
       text: trimmed,
